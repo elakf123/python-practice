@@ -1,4 +1,4 @@
-import json
+import json 
 from task import Task
 
 def add_task(tasks, title):
@@ -14,6 +14,18 @@ def save_tasks(tasks, filename):
         data.append({"title": task.title, "done": task.done})
     with open(filename, "w", encoding="utf-8") as file:
         json.dump(data, file, ensure_ascii=False, indent=2)
+
+def mark_task_done(tasks, number):
+    if number < 1 or number > len(tasks):
+        return False
+    tasks[number - 1].mark_done()
+    return True
+
+def remove_task(tasks, number):
+    if number < 1 or number > len(tasks):
+        return False
+    tasks.pop(number - 1)
+    return True
 
 def load_tasks(filename):
     tasks = []
@@ -31,9 +43,40 @@ def load_tasks(filename):
 
 def main():
     tasks = load_tasks("tasks.json")
-    add_task(tasks, "Новая задача")
-    show_tasks(tasks)
-    save_tasks(tasks, "tasks.json")
+    while True:
+        print("\n1. Показать задачи")
+        print("2. Добавить задачу")
+        print("3. Отметить выполненной")
+        print("4. Удалить задачу")
+        print("0. Выход")
+        choice = input("Выберите действие: ")
+        if choice == "1":
+            show_tasks(tasks)
+        elif choice == "2":
+            title = input("Название задачи: ")
+            add_task(tasks, title)
+            save_tasks(tasks, "tasks.json")
+        elif choice == "3":
+            try:
+                number = int(input("Номер задачи: "))
+            except ValueError:
+                print("Нужно ввести число")
+                continue
+            if mark_task_done(tasks, number):
+                save_tasks(tasks, "tasks.json")
+            else: print("Нет задачи с таким номером")
+        elif choice == "4":
+            try:
+                number = int(input("Номер задачи: "))
+            except ValueError:
+                print("Нужно ввести число")
+                continue
+            if remove_task(tasks, number):
+                save_tasks(tasks, "tasks.json")
+            else: print("Нет задачи с таким номером")
+        elif choice == "0":
+            break   
+        else: print("Неизвестная команда")
 
 
 if __name__ == "__main__":
