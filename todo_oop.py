@@ -40,6 +40,12 @@ def load_tasks(filename):
         tasks.append(task)
     return tasks
 
+def ask_number(prompt):
+    try:
+        return int(input(prompt))
+    except ValueError:
+        print("Нужно ввести число")
+        return None
 
 def main():
     tasks = load_tasks("tasks.json")
@@ -57,25 +63,19 @@ def main():
             add_task(tasks, title)
             save_tasks(tasks, "tasks.json")
         elif choice == "3":
-            try:
-                number = int(input("Номер задачи: "))
-            except ValueError:
-                print("Нужно ввести число")
-                continue
+            number = ask_number("Номер задачи: ")
+            if number is None: continue
             if mark_task_done(tasks, number):
                 save_tasks(tasks, "tasks.json")
             else: print("Нет задачи с таким номером")
         elif choice == "4":
-            try:
-                number = int(input("Номер задачи: "))
-            except ValueError:
-                print("Нужно ввести число")
-                continue
+            number = ask_number("Номер задачи: ")
+            if number is None: continue
             if remove_task(tasks, number):
                 save_tasks(tasks, "tasks.json")
             else: print("Нет задачи с таким номером")
         elif choice == "0":
-            break   
+            break
         else: print("Неизвестная команда")
 
 
