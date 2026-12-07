@@ -1,5 +1,5 @@
 # Python Practice
-
+![Tests](https://github.com/elakf123/python-practice/actions/workflows/tests.yml/badge.svg)
 Мои учебные проекты на Python и bash.
 
 ## Проекты
@@ -16,8 +16,6 @@
 ## Запуск тестов
 
     python3 -m pytest
-
-    ![Tests](https://github.com/elakf123/python-practice/actions/workflows/tests.yml/badge.svg)
 
 ## Остальное
 
