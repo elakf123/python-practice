@@ -17,6 +17,8 @@
 
     python3 -m pytest
 
+    ![Tests](https://github.com/elakf123/python-practice/actions/workflows/tests.yml/badge.svg)
+
 ## Остальное
 
 - `exercises/` — учебные упражнения (циклы, списки,
